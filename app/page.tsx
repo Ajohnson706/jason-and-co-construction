@@ -30,13 +30,11 @@ const projects: Project[] = [
   { title: "Lake Aumond Project — 2019", category: "Before & After", beforeImage: "/images/portfolio-2026/lake-aumond-2019-before.webp", beforeAlt: "Lake Aumond interior before the opening was trimmed and the hardwood floor was refinished", image: "/images/portfolio-2026/lake-aumond-2019-after.webp", alt: "Lake Aumond interior after trim work, painting, and hardwood floor refinishing" },
   { title: "Summerville Bathroom Remodel — 2023", category: "Before & After", beforeImage: "/images/portfolio-2026/bathroom-before.webp", beforeAlt: "Summerville bathroom with the damaged subfloor exposed before reconstruction", image: "/images/portfolio-2026/bathroom-after.webp", alt: "Completed Summerville bathroom remodel with herringbone tile, new vanity, trim, and fixtures" },
   { title: "Fireplace finish package", category: "Trim & Details", image: "/images/portfolio-2026/fireplace-finish.webp", alt: "Completed brick fireplace with a bright white mantel and trim", gallery: [{ image: "/images/portfolio-2026/fireplace-finish.webp", alt: "Completed brick fireplace with a bright white mantel and trim" }, { image: "/images/portfolio-2026/fireplace-brick.webp", alt: "Brick fireplace detail framed by white trim" }] },
-  { title: "Custom drawer construction", category: "Cabinetry", image: "/images/portfolio-2026/custom-drawer.webp", alt: "Hand-built wood drawer with fitted joinery", gallery: [{ image: "/images/portfolio-2026/drawer-build.webp", alt: "Custom drawer components during fabrication" }, { image: "/images/portfolio-2026/custom-drawer.webp", alt: "Hand-built wood drawer with fitted joinery" }, { image: "/images/portfolio-2026/drawer-install.webp", alt: "Finished custom drawer ready for installation" }] },
-  { title: "Custom built-in cabinetry", category: "Cabinetry", image: "/images/portfolio-2026/custom-cabinetry.webp", alt: "Custom built-in cabinetry under construction", gallery: [{ image: "/images/portfolio-2026/cabinetry-wide.webp", alt: "Wide view of custom cabinetry fabrication" }, { image: "/images/portfolio-2026/custom-cabinetry.webp", alt: "Custom built-in cabinetry under construction" }, { image: "/images/portfolio-2026/cabinetry-install.webp", alt: "Custom built-in cabinetry installed in place" }] },
   { title: "Refinished hardwood floor", category: "Flooring & Tile", image: "/images/portfolio-2026/hardwood-finish.webp", alt: "Freshly refinished hardwood floor with a polished finish", gallery: [{ image: "/images/portfolio-2026/hardwood-wide.webp", alt: "Wide room view of a refinished hardwood floor" }, { image: "/images/portfolio-2026/hardwood-finish.webp", alt: "Freshly refinished hardwood floor with a polished finish" }, { image: "/images/portfolio-2026/hardwood-detail.webp", alt: "Close detail of the hardwood floor finish" }] },
   { title: "Detailed shower tile", category: "Flooring & Tile", image: "/images/portfolio-2026/shower-tile-detail.webp", alt: "Detailed shower floor tile installation", gallery: [{ image: "/images/portfolio-2026/tile-install.webp", alt: "Herringbone tile being installed" }, { image: "/images/portfolio-2026/bathroom-tile.webp", alt: "Completed bathroom floor tile and trim" }, { image: "/images/portfolio-2026/shower-tile-detail.webp", alt: "Detailed shower floor tile installation" }] },
 ];
 
-const filters = ["All", "Before & After", "Trim & Details", "Cabinetry", "Flooring & Tile", "In Progress"] as const;
+const filters = ["All", "Before & After", "Trim & Details", "Flooring & Tile", "In Progress"] as const;
 
 const phoneDisplay = "(706) 434-9522";
 const phoneLink = "+17064349522";
@@ -211,7 +209,8 @@ export default function Home() {
   const handleEstimateSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setEstimateStatus("submitting");
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const data = new FormData(form);
     const name = String(data.get("name") || "");
     const phone = String(data.get("phone") || "");
     const location = String(data.get("location") || "");
@@ -227,7 +226,7 @@ export default function Home() {
       });
 
       if (!response.ok) throw new Error("Lead submission failed");
-      event.currentTarget.reset();
+      form.reset();
       setEstimateStatus("success");
     } catch {
       setEstimateStatus("error");
@@ -270,44 +269,50 @@ export default function Home() {
         <nav className={menuOpen ? "nav-open" : ""} aria-label="Main navigation" onClick={() => setMenuOpen(false)}>
           <a href="#services">Services</a>
           <a href="#work">Selected work</a>
-          <a href="#approach">Approach</a>
+          <a href="#family">Our family</a>
           <a href="#estimate">Estimate</a>
         </nav>
         <a className="header-cta" href={`tel:${phoneLink}`}>Call {phoneDisplay}</a>
       </header>
 
-      <section className="hero" id="top">
+      <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="hero-shade" />
         <div className="hero-content">
-          <p className="eyebrow light">Finish carpentry · Augusta &amp; the CSRA</p>
-          <h1>The details that<br />finish the job.</h1>
-          <p className="hero-copy">Precise interior trim, cabinetry, built-ins, and custom woodwork for builders, homeowners, and new-construction projects.</p>
+          <p className="eyebrow light">Family at heart · Augusta &amp; the CSRA</p>
+          <h1 id="hero-title">Our family.<br />Your home.<br /><em>Built with care.</em></h1>
+          <p className="hero-copy">We’re Jason &amp; Co. — a family brought together by a love for home and the work that makes it special. From custom woodwork to the finishing touches, we bring care to the spaces where your life happens.</p>
           <div className="hero-actions">
-            <a className="button button-gold" href="#work">View our work</a>
-            <a className="text-link light-link" href={`sms:${phoneLink}`}>Text about a project <span aria-hidden="true">↗</span></a>
+            <a className="button button-gold" href="#estimate">Let’s talk about your home</a>
+            <a className="text-link light-link" href="#work">Explore our work</a>
           </div>
         </div>
+        <figure className="family-portrait">
+          <Image src="/images/jason-and-co-family.webp" alt="The Jason & Co. Construction family together in their company shirts" width={1254} height={1254} sizes="(max-width: 980px) 92vw, 46vw" priority />
+          <figcaption>The family behind the craftsmanship.</figcaption>
+        </figure>
         <div className="hero-proof" aria-label="Project focus">
-          <span>New construction</span><span>Finish carpentry</span><span>Residential</span>
+          <span>Family-centered</span><span>Finish carpentry</span><span>Augusta &amp; the CSRA</span>
         </div>
-        <p className="scroll-cue">Scroll to move through the craftsmanship <span aria-hidden="true">↓</span></p>
+        <p className="scroll-cue">Get to know the people behind the work</p>
       </section>
 
-      <section className="intro" id="approach">
+      <section className="intro family-intro" id="family" aria-labelledby="family-title">
         <div>
-          <p className="eyebrow">The Jason &amp; Co. standard</p>
-          <h2>Clean lines begin with careful craftsmanship.</h2>
+          <p className="eyebrow">Meet our family</p>
+          <h2 id="family-title">More than a company.<br /><em>We’re a family.</em></h2>
         </div>
         <div className="intro-copy">
-          <p>Jason &amp; Co. Construction installs the trim, built-ins, cabinetry, and tailored wood details that bring a new space together. Every cut, reveal, joint, and transition is handled with the finished room in mind.</p>
-          <a className="text-link" href="#services">Explore our services <span aria-hidden="true">↓</span></a>
+          <p>Home is where everyday moments become the memories we keep. It’s where we gather, grow, and make room for the people we love. That’s what makes the work personal for us.</p>
+          <p>At Jason &amp; Co. Construction, our family is the heart of our company. We bring that same sense of care to your project: listening to what matters to you, talking through the details, and taking pride in the work we leave behind.</p>
+          <p className="family-signoff">From our family to yours, welcome to Jason &amp; Co.</p>
+          <a className="text-link" href="#services">See how we can help</a>
         </div>
       </section>
 
       <section className="services" id="services">
         <div className="section-heading">
           <p className="eyebrow light">What we do</p>
-          <h2>Finish work, built to fit.</h2>
+          <h2>Thoughtful details.<br />A home that feels like you.</h2>
         </div>
         <div className="service-list">
           <article><span>01</span><h3>New-construction trim</h3><p>Complete interior trim packages with consistent details from room to room.</p></article>
@@ -323,7 +328,7 @@ export default function Home() {
           <h2>Serving Augusta and the CSRA.</h2>
         </div>
         <div className="service-area-copy">
-          <p>Jason &amp; Co. works with builders and homeowners throughout Augusta and the Central Savannah River Area on new-construction and residential finish-carpentry projects.</p>
+          <p>We’re proud to call this community home. Jason &amp; Co. works with our neighbors, homeowners, and builders throughout Augusta and the Central Savannah River Area on new-construction and residential finish-carpentry projects.</p>
           <div className="service-area-notes">
             <span>Augusta, Georgia</span>
             <span>CSRA</span>
@@ -334,14 +339,14 @@ export default function Home() {
       </section>
 
       <section className="trust-strip" aria-label="What clients can expect">
-        <div><span>01</span><strong>Clear project scope</strong><p>Details, materials, and expectations reviewed before work begins.</p></div>
-        <div><span>02</span><strong>Careful coordination</strong><p>Finish work planned around the space, schedule, and surrounding trades.</p></div>
-        <div><span>03</span><strong>Clean execution</strong><p>Consistent reveals, tight joints, and close attention to the final presentation.</p></div>
+        <div><span>01</span><strong>A conversation comes first</strong><p>We listen to your ideas and talk through the details together.</p></div>
+        <div><span>02</span><strong>Care for your home</strong><p>Thoughtful planning around your space, your schedule, and your family.</p></div>
+        <div><span>03</span><strong>Pride in every detail</strong><p>Careful craftsmanship, from the first measurement to the finishing touches.</p></div>
       </section>
 
       <section className="portfolio" id="work">
         <div className="portfolio-top">
-          <div><p className="eyebrow">Selected work</p><h2>Built well. Finished beautifully.</h2></div>
+          <div><p className="eyebrow">A little of our work</p><h2>Made with care.<br />Made for living.</h2></div>
           <div className="filters" role="group" aria-label="Filter projects">
             {filters.map((filter) => (
               <button key={filter} className={activeFilter === filter ? "active" : ""} onClick={() => setActiveFilter(filter)} aria-pressed={activeFilter === filter}>{filter}</button>
@@ -350,8 +355,8 @@ export default function Home() {
         </div>
         <div className="project-grid" aria-live="polite">
           {visibleProjects.map((project, index) => (
-            <button className={`project-card project-card-${index % 5}`} key={project.title} onClick={() => { setGalleryIndex(0); setSelectedProject(project); }} aria-label={`Open ${project.title} project image`}>
-              <Image src={project.image} alt={project.alt} fill sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 40vw" style={{ objectPosition: project.position ?? "center" }} />
+            <button className={`project-card project-card-${index}`} key={project.title} onClick={() => { setGalleryIndex(0); setSelectedProject(project); }} aria-label={`Open ${project.title} project image`}>
+              <span className="project-media"><Image src={project.image} alt={project.alt} fill sizes="(max-width: 720px) 100vw, 50vw" style={{ objectFit: "contain", objectPosition: "center" }} /></span>
               <span className="project-overlay" />
               {project.beforeImage && <span className="comparison-badge">Before &amp; after</span>}
               {project.gallery && <span className="gallery-count">{project.gallery.length} photos</span>}
@@ -363,12 +368,12 @@ export default function Home() {
       </section>
 
       <section className="process">
-        <div className="process-image-wrap"><Image src="/images/custom-cabinet-build.webp" alt="Custom cabinetry and trim being fitted during new construction" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
+        <div className="process-image-wrap"><Image src="/images/portfolio-2026/fireplace-finish.webp" alt="Completed brick fireplace with white mantel and carefully finished trim" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
         <div className="process-content">
           <p className="eyebrow">How we work</p>
-          <h2>Measure carefully. Build precisely. Finish clean.</h2>
+          <h2>Good work starts<br />with a good conversation.</h2>
           <ol>
-            <li><span>01</span><div><h3>Review the plans</h3><p>Confirm scope, profiles, materials, dimensions, and the details that define the finish package.</p></div></li>
+            <li><span>01</span><div><h3>Review the plans</h3><p>Tell us about your home and what you have in mind. We’ll talk through the scope, materials, and details together.</p></div></li>
             <li><span>02</span><div><h3>Coordinate the installation</h3><p>Plan the sequence around the build so trim and cabinetry fit cleanly into the project schedule.</p></div></li>
             <li><span>03</span><div><h3>Complete the details</h3><p>Install with tight joints, consistent reveals, clean lines, and a jobsite-ready finish.</p></div></li>
           </ol>
@@ -378,8 +383,8 @@ export default function Home() {
       <section className="estimate" id="estimate">
         <div className="estimate-intro">
           <p className="eyebrow light">Request an estimate</p>
-          <h2>Tell us what you’re building.</h2>
-          <p>Send the basics now. Jason can follow up about plans, measurements, scheduling, and project photos.</p>
+          <h2>Tell us what feels like home.</h2>
+          <p>Have an idea, a set of plans, or just a few questions? We’d love to hear from you. Share a little about your project and Jason will follow up to talk it through.</p>
           <ul className="estimate-promises"><li>No-pressure project review</li><li>Clear next steps</li><li>Photos and plans welcome</li></ul>
           <div className="estimate-direct">
             <a href={`tel:${phoneLink}`}>{phoneDisplay}</a>
@@ -411,8 +416,8 @@ export default function Home() {
       <section className="contact" id="contact">
         <div>
           <p className="eyebrow light">Start a conversation</p>
-          <h2>Bring us in for the finish.</h2>
-          <p>Planning a new build or a detailed interior project? Call, text, or email to discuss the scope and schedule.</p>
+          <h2>Let’s make room<br />for your next chapter.</h2>
+          <p>Whether you’re building something new or making a familiar space your own, we’d be glad to be part of it. Give us a call, send a text, or say hello by email.</p>
           <div className="contact-actions">
             <a className="button contact-button" href={`tel:${phoneLink}`}>Call now</a>
             <a className="button contact-button contact-button-outline" href={`sms:${phoneLink}`}>Send a text</a>
@@ -428,7 +433,7 @@ export default function Home() {
 
       <footer>
         <div className="brand footer-brand"><span className="brand-mark">J&amp;Co.</span><span className="brand-name">Jason &amp; Co. Construction</span></div>
-        <p>Finish carpentry for Augusta and the CSRA.</p>
+        <p>From our family to yours.<br />Finish carpentry for Augusta and the CSRA.</p>
         <p><a href={`tel:${phoneLink}`}>{phoneDisplay}</a> · <a href={`mailto:${email}`}>Email Jason</a><br /><a className="footer-facebook" href={facebookUrl} target="_blank" rel="noreferrer"><FacebookIcon /> Facebook</a></p>
       </footer>
 

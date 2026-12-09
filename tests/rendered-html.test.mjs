@@ -28,17 +28,20 @@ test("server-renders the finish carpentry website", async () => {
 
   const html = await response.text();
   assert.match(html, /<title>Jason &amp; Co\. Construction \| Finish Carpentry &amp; New Construction<\/title>/i);
-  assert.match(html, /The details that/);
-  assert.match(html, /Finish carpentry · Augusta &amp; the CSRA/);
+  assert.match(html, /Built with care/);
+  assert.match(html, /jason-and-co-family\.webp/);
+  assert.match(html, /Meet our family/);
+  assert.doesNotMatch(html, /Custom drawer construction|Custom built-in cabinetry|Filter projects[^]*?>Cabinetry</);
+  assert.match(html, /Family at heart/);
   assert.match(html, /href="tel:\+17064349522"/);
   assert.match(html, /jasonandco\.jason@gmail\.com/);
   assert.match(html, /application\/ld\+json/);
   assert.match(html, /finish-carpentry-scroll\.mp4/);
   assert.match(html, /playsInline/);
-  assert.match(html, /Scroll to move through the craftsmanship/);
+  assert.match(html, /Get to know the people behind the work/);
   assert.match(html, /Request an estimate/);
   assert.match(html, /Project location/);
-  assert.match(html, /Serving Augusta and the CSRA/);
+  assert.match(html, /Family at heart/);
   assert.match(html, /Central Savannah River Area/);
   assert.match(html, /aria-label="Quick contact"/);
   assert.doesNotMatch(html, /To be added for launch|Demo edition|Bathroom remodeling/i);

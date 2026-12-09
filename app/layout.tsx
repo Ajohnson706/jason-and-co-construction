@@ -7,14 +7,15 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   title: "Jason & Co. Construction | Finish Carpentry & New Construction",
-  description: "Finish carpentry for new construction and residential projects in Augusta and the CSRA, including interior trim, crown molding, casing, built-ins, cabinetry, stair trim, and custom woodwork.",
+  description: "Meet the family behind Jason & Co. Construction. Caring craftsmanship, interior trim, built-ins, and custom woodwork for your home in Augusta and the CSRA.",
   alternates: { canonical: "https://jasonandcoconstruction.com/" },
   openGraph: {
     title: "Jason & Co. Construction | Finish Carpentry",
-    description: "Precision trim, built-ins, cabinetry, and custom woodwork for new construction and residential projects in Augusta and the CSRA.",
+    description: "From our family to yours: finish carpentry and custom woodwork, built with care in Augusta and the CSRA.",
     url: "https://jasonandcoconstruction.com/",
     siteName: "Jason & Co. Construction",
     type: "website",
+    images: [{ url: "https://jasonandcoconstruction.com/images/jason-and-co-family.webp", width: 1254, height: 1254, alt: "The Jason & Co. Construction family" }],
   },
 };
 
