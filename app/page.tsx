@@ -5,7 +5,7 @@ import { type CSSProperties, type FormEvent, useEffect, useRef, useState } from 
 
 type Project = {
   title: string;
-  category: "Before & After" | "Trim & Details" | "Cabinetry" | "Flooring & Tile" | "In Progress";
+  category: "Before & After" | "Trim & Details" | "Cabinetry" | "Flooring & Tile" | "Completed Additions";
   image: string;
   alt: string;
   beforeImage?: string;
@@ -15,7 +15,14 @@ type Project = {
 };
 
 const projects: Project[] = [
-  { title: "Residential addition — November 2026", category: "In Progress", image: "/images/patels-2026/siding-progress.webp", alt: "Exterior siding underway on a residential addition", gallery: [
+  { title: "Completed porch enclosure — December 2026", category: "Completed Additions", image: "/images/patels-2026/finished-porch-wide.webp", alt: "Completed porch enclosure with painted walls, white columns, window trim and black railings", gallery: [
+    { image: "/images/patels-2026/finished-porch-wide.webp", alt: "Finished porch enclosure with white columns, painted walls and black railings" },
+    { image: "/images/patels-2026/finished-interior.webp", alt: "Completed interior paint and window trim beneath the skylight" },
+    { image: "/images/patels-2026/finished-window-trim.webp", alt: "Finished window casings and baseboards in the enclosed porch" },
+    { image: "/images/patels-2026/finished-stairway.webp", alt: "Finished porch floor, white columns and black railings" },
+    { image: "/images/patels-2026/finished-skylight.webp", alt: "Close view of the finished window casing and painted wall" },
+    { image: "/images/patels-2026/drywall-progress-wide.webp", alt: "Porch enclosure during drywall finishing before paint and trim" },
+    { image: "/images/patels-2026/drywall-progress-porch.webp", alt: "Progress view of the porch with drywall finishing underway" },
     { image: "/images/patels-2026/site-preparation.webp", alt: "Site prepared and forms set for the residential addition" },
     { image: "/images/patels-2026/concrete-slab.webp", alt: "New concrete slab beside the existing brick house" },
     { image: "/images/patels-2026/initial-framing.webp", alt: "Initial wall framing for the addition" },
@@ -34,7 +41,7 @@ const projects: Project[] = [
   { title: "Detailed shower tile", category: "Flooring & Tile", image: "/images/portfolio-2026/shower-tile-detail.webp", alt: "Detailed shower floor tile installation", gallery: [{ image: "/images/portfolio-2026/tile-install.webp", alt: "Herringbone tile being installed" }, { image: "/images/portfolio-2026/bathroom-tile.webp", alt: "Completed bathroom floor tile and trim" }, { image: "/images/portfolio-2026/shower-tile-detail.webp", alt: "Detailed shower floor tile installation" }] },
 ];
 
-const filters = ["All", "Before & After", "Trim & Details", "Flooring & Tile", "In Progress"] as const;
+const filters = ["All", "Before & After", "Trim & Details", "Flooring & Tile", "Completed Additions"] as const;
 
 const phoneDisplay = "(706) 434-9522";
 const phoneLink = "+17064349522";
